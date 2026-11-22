@@ -6,7 +6,7 @@
 /*   By: xin-jili <xin-jili@student.42kl.edu.my>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/10 12:37:31 by xin-jili          #+#    #+#             */
-/*   Updated: 2026/10/21 13:16:36 by xin-jili         ###   ########.fr       */
+/*   Updated: 2026/11/22 22:12:42 by xin-jili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,6 +50,10 @@ int		is_int(char *argv);
 int		*str_to_int_array(char **numstr, int array_size);
 int		is_not_dup(int *array, int array_size);
 
+//parsing
+int	process_args(int argc, char **argv, t_stack **stack_a);
+void	print_stack(t_stack *stack);
+
 //create stacks utils
 t_stack	*ft_stack_new(int content);
 t_stack	*ft_stack_last(t_stack *stack);
@@ -76,5 +80,19 @@ void	ss(t_data *data);
 void	ra(t_data *data);
 void	rb(t_data *data);
 void	rr(t_data *data);
+
+int	get_stack_size(t_stack *stack);
+void	rotate_to_top_a(t_data *data, int target_distance);
+int	distance_from_top(t_stack *stack_a, int target);
+
+//simple algorithm
+void	simple_algo(t_data *data);
+
+int	is_sorted(t_data *data);
+void	sort_two(t_data *data);
+void	sort_three(t_data *data);
+void	sort_four_five(t_data *data);
+void	small_num_algo(t_data *data);
+
 
 #endif

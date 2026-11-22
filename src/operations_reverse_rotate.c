@@ -6,7 +6,7 @@
 /*   By: xin-jili <xin-jili@student.42kl.edu.my>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/18 14:20:55 by xin-jili          #+#    #+#             */
-/*   Updated: 2026/10/21 13:16:43 by xin-jili         ###   ########.fr       */
+/*   Updated: 2026/11/22 19:30:29 by xin-jili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,8 @@ void	reverse_rotate(t_stack **stack)
 	t_stack	*last;
 	t_stack	*second_last;
 
+	if (stack == NULL || *stack == NULL || (*stack)->next == NULL)
+		return;
 	last = ft_stack_last(*stack);
 	ft_stack_addfront(stack, last);
 	second_last = *stack;
