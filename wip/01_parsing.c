@@ -1,6 +1,16 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   01_parsing.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: jkian <jkian@student.42kl.edu.my>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/05 17:01:15 by jkian             #+#    #+#             */
+/*   Updated: 2026/12/05 17:03:11 by jkian            ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
-#include <stdlib.h>
-#include "libft.h"
 
 static int *parse_multi_arg(int argc, char **argv, int index, int *array_size)
 {
@@ -90,30 +100,3 @@ void	print_stack(t_stack *stack)
 	ft_putchar_fd('\n', 1);
 }
 
-// int	main(int argc, char **argv)
-// {
-// 	t_data	data;
-
-// 	ft_bzero(&data,sizeof(data));
-
-// 	if (process_args(argc, argv, &data.stack_a) == 1)
-// 		ft_printf("Parsing successful\n");
-// 	else
-// 		ft_printf("Parsing failed\n");
-	
-// 	t_stack	*ptr = data.stack_a;
-
-// 	while (ptr != NULL)
-// 	{
-// 		ft_printf("%d, ", ptr->index);
-// 		ptr = ptr->next;
-// 	}
-	
-// 	ft_printf("\n");
-// 	print_stack(data.stack_a);
-// 	sa(&data);
-// 	print_stack(data.stack_a);
-
-// 	ft_stack_clear(&data.stack_a);
-// 	return(0);
-// }

@@ -6,12 +6,25 @@
 /*   By: jkian <jkian@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/10 12:37:31 by xin-jili          #+#    #+#             */
-/*   Updated: 2026/11/13 22:57:03 by jkian            ###   ########.fr       */
+/*   Updated: 2026/12/05 17:22:28 by jkian            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
+
+# include "libft.h"
+# include "ft_printf.h"
+//write
+# include <unistd.h>
+//malloc, free, atoi, calloc
+# include <stdlib.h>
+//size_t
+# include <stddef.h>
+//size_max, size_min
+# include <stdint.h>
+//INT_MIN, INT_MAX
+# include <limits.h>
 
 typedef struct s_stack
 {
@@ -96,18 +109,20 @@ void	rr(t_data *data);
 
 
 
-
-
 //stack utils
 int	get_stack_size(t_stack *stack);
 
 //medium algo
-void	push_chunks_to_b(t_data *data);
-void	push_chunks_to_a(t_data *data);
+int	get_chunk_size(int n);
+int	find_first_pos(t_stack *stack, int lo, int hi);
+int	find_last_pos(t_stack *stack, int lo, int hi);
 void	sort_medium(t_data *data);
 
+//adaptive algo
+void	pick_algorithm(t_data *data);
 
-
+//bench
+void	print_bench(t_data *data);
 
 
 

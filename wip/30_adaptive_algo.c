@@ -1,9 +1,18 @@
-#include "push_swap.h"
-#include <stdlib.h>
-#include "libft.h"
-#include "ft_printf.h"
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   30_adaptive_algo.c                                 :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: jkian <jkian@student.42kl.edu.my>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/05 16:58:09 by jkian             #+#    #+#             */
+/*   Updated: 2026/12/05 16:58:09 by jkian            ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
-int	count_wrong_pairs(t_data *data)
+#include "push_swap.h"
+
+static int	count_wrong_pairs(t_data *data)
 {
 	t_stack	*ptr_outer;
 	t_stack	*ptr_inner;
@@ -29,7 +38,7 @@ int	count_wrong_pairs(t_data *data)
 	return (wrong_pairs);
 }
 
-void	compute_disorder_pct(t_data *data)
+static void	compute_disorder_pct(t_data *data)
 {
 	int	stack_a_size;
 	int	wrong_pairs;
@@ -45,7 +54,7 @@ void	compute_disorder_pct(t_data *data)
 	data->disorder_pct = disorder_pct;
 }
 
-void	set_adaptive_strategy_name(t_data *data)
+static void	set_adaptive_strategy_name(t_data *data)
 {
 	if (data->disorder_pct < 2000)
 		data->strategy_name = "Adaptive (Simple) / O(n^2)";
@@ -55,7 +64,7 @@ void	set_adaptive_strategy_name(t_data *data)
 		data->strategy_name = "Adaptive (Complex) / O(n log n)";
 }
 
-void	pick_adaptive_algorithm(t_data *data)
+static void	pick_adaptive_algorithm(t_data *data)
 {
 	int	stack_a_size;
 
@@ -86,6 +95,7 @@ void	pick_adaptive_algorithm(t_data *data)
 
 void	pick_algorithm(t_data *data)
 {
+	compute_disorder_pct(data);
 	if (data->strategy == 1)
 	{
 		data->strategy_name = "Simple / O(n^2)";
@@ -103,77 +113,4 @@ void	pick_algorithm(t_data *data)
 	}
 	else
 		pick_adaptive_algorithm(data);
-}
-
-void	print_bench(t_data *data)
-{
-	int	d;
-	int	m;
-
-	if (data->bench == 1)
-	{
-		ft_putstr_fd("[bench] disorder: ", 2);
-		d = data->disorder_pct / 100;
-		ft_putnbr_fd(d, 2);
-		ft_putchar_fd('.', 2);
-		m = data->disorder_pct % 100;
-		if (m < 10)
-			ft_putchar_fd('0', 2);
-		ft_putnbr_fd(m, 2);
-		ft_putchar_fd('%', 2);
-		ft_putchar_fd('\n', 2);
-	}
-}
-
-// cc42 adaptive_algo.c operations_push.c operations_swap.c operations_rotate.c operations_reverse_rotate.c create_index_stacks.c create_stacks_utils.c medium_algo.c sort_array_utils.c -I ./printf -I ./libft -L ./printf -L ./libft -lftprintf -lft -o asdf
-
-int	main(void)
-{
-	int	array [] = {1, 23, 0, 5, 3, 2, 6, 4, 7};
-	// int	array [] = {1, 7};
-	t_data	data;
-	t_stack *ptr;
-	// int	wrong_pairs;
-
-	ft_bzero(&data,sizeof(data));
-	data.bench = 1;
-	data.stack_a = build_stack(array, 9);
-	index_stack(data.stack_a, array, 9);
-	// data.stack_a = build_stack(array, 2);
-	// index_stack(data.stack_a, array, 2);
-
-	ptr = data.stack_a;
-	ft_printf("stack a:");
-	while(ptr != NULL)
-	{
-		ft_printf("%d, ", ptr->index);
-		ptr = ptr->next;
-	}
-	ft_printf("\n");
-
-	// wrong_pairs = count_wrong_pairs(&data);
-	// ft_printf("%d", wrong_pairs);
-
-	compute_disorder_pct(&data);
-
-	ft_printf("%d\n", data.disorder_pct);
-
-	pick_algorithm(&data);
-
-
-	ptr = data.stack_a;
-	ft_printf("stack a:");
-	while(ptr != NULL)
-	{
-		ft_printf("%d, ", ptr->index);
-		ptr = ptr->next;
-	}
-	ft_printf("\n");
-
-	ft_printf("%s\n", data.strategy_name);
-	print_bench(&data);
-
-	ft_stack_clear(&data.stack_a);
-	ft_stack_clear(&data.stack_b);
-	return (0);
 }
