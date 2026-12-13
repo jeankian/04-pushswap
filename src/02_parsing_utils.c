@@ -1,20 +1,35 @@
-#include "push_swap.h"
-#include <stdlib.h>
-#include <limits.h>
-#include "libft.h"
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   02_parsing_utils.c                                 :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: jkian <jkian@student.42kl.edu.my>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/05 17:01:04 by jkian             #+#    #+#             */
+/*   Updated: 2026/12/13 13:26:10 by jkian            ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
-int is_flag(char *argv)
+#include "push_swap.h"
+
+int	save_flags(char *argv, t_data *data)
 {
-	size_t len;
+	size_t	len;
 
 	len = ft_strlen(argv) + 1;
-	if (ft_strncmp(argv, "--simple", len) == 0 || 
-		ft_strncmp(argv, "--medium", len) == 0 || 
-		ft_strncmp(argv, "--complex", len) == 0 || 
-		ft_strncmp(argv, "--adaptive", len) == 0 || 
-		ft_strncmp(argv, "--bench", len) == 0)
-		return (1);
-	return (0);
+	if (ft_strncmp(argv, "--simple", len) == 0)
+		data->strategy = 1;
+	else if (ft_strncmp(argv, "--medium", len) == 0)
+		data->strategy = 2;
+	else if (ft_strncmp(argv, "--complex", len) == 0)
+		data->strategy = 3;
+	else if (ft_strncmp(argv, "--adaptive", len) == 0)
+		data->strategy = 0;
+	else if (ft_strncmp(argv, "--bench", len) == 0)
+		data->bench = 1;
+	else
+		return (0);
+	return (1);
 }
 
 void	*cleanup_tree(char **tree)

@@ -1,6 +1,16 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   01_parsing.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: jkian <jkian@student.42kl.edu.my>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/05 17:01:15 by jkian             #+#    #+#             */
+/*   Updated: 2026/12/13 13:25:06 by jkian            ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
-#include <stdlib.h>
-#include "libft.h"
 
 static int *parse_multi_arg(int argc, char **argv, int index, int *array_size)
 {
@@ -60,23 +70,24 @@ int	parsing(int argc, char **argv, int index, t_stack **stack_a)
 	return (1);
 }
 
-int	process_args(int argc, char **argv, t_stack **stack_a)
+int	process_args(int argc, char **argv, t_data *data)
 {
-	int i;
+	int	i;
 
 	if (argc < 2)
 		return (1);
 	i = 1;
-	while (is_flag(argv[i]))
+	while (save_flags(argv[i], data))
 	{
 		i++;
 		if (argv[i] == NULL)
 			return (1);
 	}
-	if (!parsing(argc, argv, i, stack_a))
+	if (!parsing(argc, argv, i, &data->stack_a))
 		return (0);
 	return (1);
 }
+
 void	print_stack(t_stack *stack)
 {
 
@@ -87,32 +98,4 @@ void	print_stack(t_stack *stack)
 		stack = stack->next;
 	}
 	ft_putchar_fd('\n', 1);
-}
-
-int	main(int argc, char **argv)
-{
-	t_data	data;
-
-	ft_bzero(&data,sizeof(data));
-
-	if (process_args(argc, argv, &data.stack_a) == 1)
-		ft_printf("Parsing successful\n");
-	else
-		ft_printf("Parsing failed\n");
-	
-	t_stack	*ptr = data.stack_a;
-
-	while (ptr != NULL)
-	{
-		ft_printf("%d, ", ptr->index);
-		ptr = ptr->next;
-	}
-	
-	ft_printf("\n");
-	print_stack(data.stack_a);
-	sa(&data);
-	print_stack(data.stack_a);
-
-	ft_stack_clear(&data.stack_a);
-	return(0);
 }
