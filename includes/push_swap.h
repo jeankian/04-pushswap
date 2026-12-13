@@ -6,7 +6,7 @@
 /*   By: xin-jili <xin-jili@student.42kl.edu.my>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/10 12:37:31 by xin-jili          #+#    #+#             */
-/*   Updated: 2026/11/22 22:12:42 by xin-jili         ###   ########.fr       */
+/*   Updated: 2026/12/13 09:36:31 by xin-jili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,5 +94,6 @@ void	sort_three(t_data *data);
 void	sort_four_five(t_data *data);
 void	small_num_algo(t_data *data);
 
+void	complex_algo(t_data *data);
 
 #endif

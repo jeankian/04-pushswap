@@ -87,11 +87,9 @@ void	simple_algo(t_data *data)
 // 		ft_printf("%d, ", ptr->index);
 // 		ptr = ptr->next;
 // 	}
-	
+
 // 	ft_printf("\n");
 // 	print_stack(data.stack_a);
-// 	// sa(&data);
-// 	// print_stack(data.stack_a);
 // 	simple_algo(&data);
 // 	ft_printf("\n");
 // 	print_stack(data.stack_a);
