@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   07_operations_reverse_rotate.c                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkian <jkian@student.42kl.edu.my>          +#+  +:+       +#+        */
+/*   By: xin-jili <xin-jili@student.42kl.edu.my>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/18 14:20:55 by xin-jili          #+#    #+#             */
-/*   Updated: 2026/12/13 16:20:21 by jkian            ###   ########.fr       */
+/*   Updated: 2026/12/13 17:16:25 by xin-jili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ void	reverse_rotate(t_stack **stack)
 	t_stack	*second_last;
 
 	if (stack == NULL || *stack == NULL || (*stack)->next == NULL)
-		return;
+		return ;
 	last = ft_stack_last(*stack);
 	ft_stack_addfront(stack, last);
 	second_last = *stack;
@@ -28,6 +28,7 @@ void	reverse_rotate(t_stack **stack)
 		second_last = second_last->next;
 	second_last->next = NULL;
 }
+
 void	rra(t_data *data)
 {
 	reverse_rotate(&data->stack_a);
@@ -35,6 +36,7 @@ void	rra(t_data *data)
 	data->operations.count_total++;
 	ft_putstr_fd("rra\n", 1);
 }
+
 void	rrb(t_data *data)
 {
 	reverse_rotate(&data->stack_b);

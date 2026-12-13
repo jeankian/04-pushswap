@@ -3,31 +3,31 @@
 /*                                                        :::      ::::::::   */
 /*   01_parsing.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkian <jkian@student.42kl.edu.my>          +#+  +:+       +#+        */
+/*   By: xin-jili <xin-jili@student.42kl.edu.my>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 17:01:15 by jkian             #+#    #+#             */
-/*   Updated: 2026/12/13 15:54:16 by jkian            ###   ########.fr       */
+/*   Updated: 2026/12/13 17:20:36 by xin-jili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-# include <stdlib.h>
+#include <stdlib.h>
 #include "libft.h"
 
-static int *parse_multi_arg(int argc, char **argv, int index, int *array_size)
+static int	*parse_multi_arg(int argc, char **argv, int index, int *array_size)
 {
-	int *array;
+	int	*array;
 
 	*array_size = argc - index;
 	array = str_to_int_array(argv + index, *array_size);
 	return (array);
 }
 
-static int *parse_single_arg(char *argv, int *array_size)
+static int	*parse_single_arg(char *argv, int *array_size)
 {
-	char **numstr;
-	int *array;
-	int	i;
+	char	**numstr;
+	int		*array;
+	int		i;
 
 	numstr = ft_split(argv, ' ');
 	if (!numstr)
@@ -48,8 +48,8 @@ static int *parse_single_arg(char *argv, int *array_size)
 
 int	parsing(int argc, char **argv, int index, t_stack **stack_a)
 {
-	int *array;
-	int array_size;
+	int	*array;
+	int	array_size;
 
 	array_size = 0;
 	if (argv[index + 1] == NULL)
@@ -92,7 +92,6 @@ int	process_args(int argc, char **argv, t_data *data)
 
 void	print_stack(t_stack *stack)
 {
-
 	while (stack != NULL)
 	{
 		ft_putnbr_fd(stack->content, 1);

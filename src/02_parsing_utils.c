@@ -3,17 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   02_parsing_utils.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkian <jkian@student.42kl.edu.my>          +#+  +:+       +#+        */
+/*   By: xin-jili <xin-jili@student.42kl.edu.my>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 17:01:04 by jkian             #+#    #+#             */
-/*   Updated: 2026/12/13 16:17:22 by jkian            ###   ########.fr       */
+/*   Updated: 2026/12/13 17:22:23 by xin-jili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 #include "libft.h"
-# include <stdlib.h>
-# include <limits.h>
+#include <stdlib.h>
+#include <limits.h>
 
 int	save_flags(char *argv, t_data *data)
 {
@@ -54,8 +54,8 @@ void	*cleanup_tree(char **tree)
 int	is_int(char *argv)
 {
 	long long	num;
-	int	i;
-	int	sign;
+	int			i;
+	int			sign;
 
 	if (argv == NULL || *argv == '\0')
 		return (0);
@@ -80,9 +80,9 @@ int	is_int(char *argv)
 	return (1);
 }
 
-int *str_to_int_array(char **numstr, int array_size)
+int	*str_to_int_array(char **numstr, int array_size)
 {
-	int *array;
+	int	*array;
 	int	i;
 
 	array = malloc(array_size * sizeof(int));
@@ -116,7 +116,7 @@ int	is_not_dup(int *array, int array_size)
 			if (array[i] != array[j])
 				j++;
 			else
-			return (0);
+				return (0);
 		}
 		i++;
 	}

@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   09_operations_swap.c                               :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: xin-jili <xin-jili@student.42kl.edu.my>    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/13 17:23:08 by xin-jili          #+#    #+#             */
+/*   Updated: 2026/12/13 17:23:09 by xin-jili         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 #include "libft.h"
 
@@ -7,10 +19,10 @@ static void	swap_top(t_stack **stack)
 	t_stack	*second;
 
 	if (stack == NULL)
-		return;
+		return ;
 	first = *stack;
 	if (first == NULL || first->next == NULL)
-		return;
+		return ;
 	second = first->next;
 	first->next = second->next;
 	second->next = first;

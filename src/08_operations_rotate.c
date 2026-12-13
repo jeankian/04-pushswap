@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   08_operations_rotate.c                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: xin-jili <xin-jili@student.42kl.edu.my>    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/13 17:18:08 by xin-jili          #+#    #+#             */
+/*   Updated: 2026/12/13 17:18:09 by xin-jili         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 #include "libft.h"
 
@@ -7,10 +19,10 @@ static void	rotate_top(t_stack **stack)
 	t_stack	*last;
 
 	if (stack == NULL)
-		return;
+		return ;
 	first = *stack;
 	if (first == NULL || first->next == NULL)
-		return;
+		return ;
 	last = first;
 	while (last->next != NULL)
 		last = last->next;

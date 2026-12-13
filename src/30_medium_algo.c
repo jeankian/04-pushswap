@@ -11,7 +11,7 @@
 /* ************************************************************************** */
 
 #include "push_swap.h"
-# include <stdlib.h>
+#include <stdlib.h>
 
 static void	bring_to_top_a(t_data *data, int lo, int hi)
 {
@@ -22,7 +22,7 @@ static void	bring_to_top_a(t_data *data, int lo, int hi)
 
 	first_pos = find_first_pos(data->stack_a, lo, hi);
 	if (first_pos == -1)
-		return;
+		return ;
 	last_pos = find_last_pos(data->stack_a, lo, hi);
 	top_cost = first_pos;
 	bot_cost = get_stack_size(data->stack_a) - last_pos;
@@ -35,7 +35,7 @@ static void	bring_to_top_a(t_data *data, int lo, int hi)
 		}
 	}
 	else
-	{	
+	{
 		while (bot_cost > 0)
 		{
 			rra(data);

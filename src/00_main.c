@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   main.c                                             :+:      :+:    :+:   */
+/*   00_main.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkian <jkian@student.42kl.edu.my>          +#+  +:+       +#+        */
+/*   By: xin-jili <xin-jili@student.42kl.edu.my>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 14:55:20 by jkian             #+#    #+#             */
-/*   Updated: 2026/12/13 16:18:27 by jkian            ###   ########.fr       */
+/*   Updated: 2026/12/13 17:18:41 by xin-jili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,7 @@ int	main(int argc, char **argv)
 {
 	t_data	data;
 
-	ft_bzero(&data,sizeof(data));
+	ft_bzero(&data, sizeof(data));
 	if (!process_args(argc, argv, &data))
 	{
 		ft_putstr_fd("Error\n", 2);

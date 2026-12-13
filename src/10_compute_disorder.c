@@ -3,15 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   10_compute_disorder.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkian <jkian@student.42kl.edu.my>          +#+  +:+       +#+        */
+/*   By: xin-jili <xin-jili@student.42kl.edu.my>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 15:21:33 by jkian             #+#    #+#             */
-/*   Updated: 2026/12/13 16:02:57 by jkian            ###   ########.fr       */
+/*   Updated: 2026/12/13 17:23:40 by xin-jili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-# include <stdlib.h>
+#include <stdlib.h>
 
 static int	count_wrong_pairs(t_data *data)
 {
@@ -20,11 +20,9 @@ static int	count_wrong_pairs(t_data *data)
 	int		wrong_pairs;
 
 	ptr_outer = data->stack_a;
-
 	if (ptr_outer == NULL)
 		return (0);
 	wrong_pairs = 0;
-
 	while (ptr_outer->next != NULL)
 	{
 		ptr_inner = ptr_outer->next;

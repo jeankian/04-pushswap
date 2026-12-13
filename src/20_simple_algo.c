@@ -1,10 +1,22 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   20_simple_algo.c                                   :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: xin-jili <xin-jili@student.42kl.edu.my>    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/13 17:23:52 by xin-jili          #+#    #+#             */
+/*   Updated: 2026/12/13 17:24:13 by xin-jili         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 #include "libft.h"
 
 void	rotate_to_top_a(t_data *data, int target_distance)
 {
-	int	stack_size;
-	int	moves_required;
+	int		stack_size;
+	int		moves_required;
 	t_stack	*stack_a;
 
 	stack_a = data->stack_a;
@@ -23,7 +35,6 @@ void	rotate_to_top_a(t_data *data, int target_distance)
 			ra(data);
 	}
 }
-
 
 int	distance_from_top(t_stack *stack_a, int target)
 {
@@ -65,7 +76,7 @@ void	simple_algo(t_data *data)
 // 		ft_printf("Parsing successful\n");
 // 	else
 // 		ft_printf("Parsing failed\n");
-	
+
 // 	t_stack	*ptr = data.stack_a;
 
 // 	while (ptr != NULL)
