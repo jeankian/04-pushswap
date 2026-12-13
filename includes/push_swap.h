@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: xin-jili <xin-jili@student.42kl.edu.my>    +#+  +:+       +#+        */
+/*   By: jkian <jkian@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/10 12:37:31 by xin-jili          #+#    #+#             */
-/*   Updated: 2026/12/13 09:36:31 by xin-jili         ###   ########.fr       */
+/*   Updated: 2026/12/13 13:20:11 by jkian            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,15 +36,22 @@ typedef struct s_ops
 	int			count_total;
 }	t_ops;
 
+//ft_bzero sets default to 0
+//strategy: 0 = adaptive, 1 = simple, 2 = medium, 3 = complex
+//bench: 0 = no bench, 1 = bench
 typedef struct s_data
 {
 	t_stack	*stack_a;
 	t_stack	*stack_b;
 	t_ops	operations;
+	int		disorder_pct;
+	int		bench;
+	int		strategy;
+	char	*strategy_name;
 }	t_data;
 
 //parsing utils
-int		is_flag(char *argv);
+int	save_flags(char *argv, t_data *data);
 void	*cleanup_tree(char **tree);
 int		is_int(char *argv);
 int		*str_to_int_array(char **numstr, int array_size);
@@ -85,6 +92,9 @@ int	get_stack_size(t_stack *stack);
 void	rotate_to_top_a(t_data *data, int target_distance);
 int	distance_from_top(t_stack *stack_a, int target);
 
+//stack utils
+int	get_stack_size(t_stack *stack);
+
 //simple algorithm
 void	simple_algo(t_data *data);
 
@@ -94,6 +104,16 @@ void	sort_three(t_data *data);
 void	sort_four_five(t_data *data);
 void	small_num_algo(t_data *data);
 
-void	complex_algo(t_data *data);
+//medium algo
+int	get_chunk_size(int n);
+int	find_first_pos(t_stack *stack, int lo, int hi);
+int	find_last_pos(t_stack *stack, int lo, int hi);
+void	sort_medium(t_data *data);
+
+//adaptive algo
+void	pick_algorithm(t_data *data);
+
+//bench
+void	print_bench(t_data *data);
 
 #endif
