@@ -6,11 +6,13 @@
 /*   By: jkian <jkian@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 17:01:15 by jkian             #+#    #+#             */
-/*   Updated: 2026/12/13 13:25:06 by jkian            ###   ########.fr       */
+/*   Updated: 2026/12/13 15:54:16 by jkian            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+# include <stdlib.h>
+#include "libft.h"
 
 static int *parse_multi_arg(int argc, char **argv, int index, int *array_size)
 {

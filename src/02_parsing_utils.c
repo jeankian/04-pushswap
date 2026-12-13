@@ -6,11 +6,14 @@
 /*   By: jkian <jkian@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 17:01:04 by jkian             #+#    #+#             */
-/*   Updated: 2026/12/13 13:26:10 by jkian            ###   ########.fr       */
+/*   Updated: 2026/12/13 16:17:22 by jkian            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+#include "libft.h"
+# include <stdlib.h>
+# include <limits.h>
 
 int	save_flags(char *argv, t_data *data)
 {

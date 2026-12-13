@@ -1,10 +1,8 @@
 #include "push_swap.h"
 // cc42 main.c 01_parsing.c 02_parsing_utils.c 20_medium_algo.c 21_medium_algo_utils.c 30_adaptive_algo.c 40_bench.c create_index_stacks.c create_stacks_utils.c stack_utils.c sort_array_utils.c operations_push.c operations_swap.c operations_rotate.c operations_reverse_rotate.c -I ./printf -I ./libft -L ./printf -L ./libft -lftprintf -lft -o asdf
 
-int	main(void)
+int	main(int argc, char **argv)
 {
-	int	array [] = {1, 23, 0, 5, 3, 2, 6, 4, 7};
-	// int	array [] = {1, 7};
 	t_data	data;
 	t_stack *ptr;
 	// int	wrong_pairs;
