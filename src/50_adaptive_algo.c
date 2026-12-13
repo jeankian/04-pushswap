@@ -28,16 +28,8 @@ void	adaptive_algo(t_data *data)
 
 	set_adaptive_strategy_name(data);
 	stack_a_size = get_stack_size(data->stack_a);
-	if (data->disorder_pct == 0)
-		return ;
-	else if (stack_a_size == 2)
-		ra(data);
-	// else if (stack_a_size == 3)
-	// 	sort_three(data);
-	// else if (stack_a_size == 4)
-	// 	sort_four(data);
-	// else if (stack_a_size == 5)
-	// 	sort_five(data);
+	if (stack_a_size <= 5)
+		small_num_algo(data);
 	else if (data->disorder_pct < 2000)
 		simple_algo(data);
 	else if (data->disorder_pct < 5000)

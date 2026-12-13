@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   40_complex_algo.c                                  :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: xin-jili <xin-jili@student.42kl.edu.my>    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/13 17:27:01 by xin-jili          #+#    #+#             */
+/*   Updated: 2026/12/13 17:27:22 by xin-jili         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 #include "libft.h"
 
@@ -57,7 +69,7 @@ void	complex_algo(t_data *data)
 // 		ft_printf("Parsing successful\n");
 // 	else
 // 		ft_printf("Parsing failed\n");
-	
+
 // 	t_stack	*ptr = data.stack_a;
 
 // 	while (ptr != NULL)
@@ -65,7 +77,7 @@ void	complex_algo(t_data *data)
 // 		ft_printf("%d, ", ptr->index);
 // 		ptr = ptr->next;
 // 	}
-	
+
 // 	ft_printf("\n");
 // 	print_stack(data.stack_a);
 // 	complex_algo(&data);

@@ -3,15 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   31_medium_algo_utils.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkian <jkian@student.42kl.edu.my>          +#+  +:+       +#+        */
+/*   By: xin-jili <xin-jili@student.42kl.edu.my>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 16:58:22 by jkian             #+#    #+#             */
-/*   Updated: 2026/12/13 15:47:03 by jkian            ###   ########.fr       */
+/*   Updated: 2026/12/13 17:26:38 by xin-jili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-# include <stdlib.h>
+#include <stdlib.h>
 
 int	get_chunk_size(int n)
 {

@@ -6,7 +6,7 @@
 /*   By: xin-jili <xin-jili@student.42kl.edu.my>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 17:01:15 by jkian             #+#    #+#             */
-/*   Updated: 2026/12/13 17:20:36 by xin-jili         ###   ########.fr       */
+/*   Updated: 2026/12/13 17:44:22 by xin-jili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,15 +88,4 @@ int	process_args(int argc, char **argv, t_data *data)
 	if (!parsing(argc, argv, i, &data->stack_a))
 		return (0);
 	return (1);
-}
-
-void	print_stack(t_stack *stack)
-{
-	while (stack != NULL)
-	{
-		ft_putnbr_fd(stack->content, 1);
-		ft_putchar_fd(' ', 1);
-		stack = stack->next;
-	}
-	ft_putchar_fd('\n', 1);
 }

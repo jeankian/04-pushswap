@@ -17,21 +17,19 @@ static void	bring_to_top_a(t_data *data, int lo, int hi)
 {
 	int	first_pos;
 	int	last_pos;
-	int	top_cost;
 	int	bot_cost;
 
 	first_pos = find_first_pos(data->stack_a, lo, hi);
 	if (first_pos == -1)
 		return ;
 	last_pos = find_last_pos(data->stack_a, lo, hi);
-	top_cost = first_pos;
 	bot_cost = get_stack_size(data->stack_a) - last_pos;
-	if (top_cost <= bot_cost)
+	if (first_pos <= bot_cost)
 	{
-		while (top_cost > 0)
+		while (first_pos > 0)
 		{
 			ra(data);
-			top_cost--;
+			first_pos--;
 		}
 	}
 	else
@@ -57,7 +55,7 @@ static void	push_chunks_to_b(t_data *data)
 	lo = 0;
 	hi = chunk_size - 1;
 	pushed = 0;
-	while(data->stack_a != NULL)
+	while (data->stack_a != NULL)
 	{
 		bring_to_top_a(data, lo, hi);
 		pb(data);
@@ -70,32 +68,27 @@ static void	push_chunks_to_b(t_data *data)
 	}
 }
 
-
 static void	bring_to_top_b(t_data *data)
 {
-	int	stack_b_size;
-	int	lo_n_hi;
+	int	stk_b_size;
 	int	first_pos;
-	int	top_cost;
 	int	bot_cost;
 
-	stack_b_size = get_stack_size(data->stack_b);
-	lo_n_hi = stack_b_size - 1;
-	first_pos = find_first_pos(data->stack_b, lo_n_hi, lo_n_hi);
+	stk_b_size = get_stack_size(data->stack_b);
+	first_pos = find_first_pos(data->stack_b, stk_b_size - 1, stk_b_size - 1);
 	if (first_pos == -1)
-		return;
-	top_cost = first_pos;
-	bot_cost = stack_b_size - first_pos;
-	if (top_cost <= bot_cost)
+		return ;
+	bot_cost = stk_b_size - first_pos;
+	if (first_pos <= bot_cost)
 	{
-		while (top_cost > 0)
+		while (first_pos > 0)
 		{
 			rb(data);
-			top_cost--;
+			first_pos--;
 		}
 	}
 	else
-	{	
+	{
 		while (bot_cost > 0)
 		{
 			rrb(data);
@@ -106,7 +99,7 @@ static void	bring_to_top_b(t_data *data)
 
 static void	push_chunks_to_a(t_data *data)
 {
-	while(data->stack_b != NULL)
+	while (data->stack_b != NULL)
 	{
 		bring_to_top_b(data);
 		pa(data);

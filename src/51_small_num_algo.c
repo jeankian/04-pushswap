@@ -1,21 +1,16 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   51_small_num_algo.c                                :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: xin-jili <xin-jili@student.42kl.edu.my>    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/13 17:44:42 by xin-jili          #+#    #+#             */
+/*   Updated: 2026/12/13 17:44:58 by xin-jili         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
-#include "libft.h"
-
-int	is_sorted(t_data *data)
-{
-	t_stack	*ptr;
-
-	ptr = data->stack_a;
-	if (ptr == NULL)
-		return (0);
-	while (ptr->next != NULL)
-	{
-		if ((ptr->index) > ((ptr->next)->index))
-			return (0);
-		ptr = ptr->next;
-	}
-	return (1);
-}
 
 void	sort_two(t_data *data)
 {
@@ -67,8 +62,6 @@ void	small_num_algo(t_data *data)
 {
 	int	stack_size;
 
-	if (is_sorted(data))
-		return ;
 	stack_size = get_stack_size(data->stack_a);
 	if (stack_size == 2)
 		sort_two(data);
@@ -88,7 +81,7 @@ void	small_num_algo(t_data *data)
 // 		ft_printf("Parsing successful\n");
 // 	else
 // 		ft_printf("Parsing failed\n");
-	
+
 // 	t_stack	*ptr = data.stack_a;
 
 // 	while (ptr != NULL)
@@ -96,7 +89,7 @@ void	small_num_algo(t_data *data)
 // 		ft_printf("%d, ", ptr->index);
 // 		ptr = ptr->next;
 // 	}
-	
+
 // 	ft_printf("\n");
 // 	print_stack(data.stack_a);
 // 	small_num_algo(&data);
