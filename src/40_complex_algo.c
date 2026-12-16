@@ -6,7 +6,7 @@
 /*   By: xin-jili <xin-jili@student.42kl.edu.my>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 17:27:01 by xin-jili          #+#    #+#             */
-/*   Updated: 2026/12/13 17:27:22 by xin-jili         ###   ########.fr       */
+/*   Updated: 2026/12/16 19:03:49 by xin-jili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,6 +56,14 @@ static void	radix_sort(t_data *data)
 
 void	complex_algo(t_data *data)
 {
+	int	stack_size;
+
+	stack_size = get_stack_size(data->stack_a);
+	if (stack_size <= 5)
+	{
+		small_num_algo(data);
+		return ;
+	}
 	radix_sort(data);
 }
 

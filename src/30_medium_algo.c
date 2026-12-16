@@ -108,6 +108,14 @@ static void	push_chunks_to_a(t_data *data)
 
 void	medium_algo(t_data *data)
 {
+	int	stack_size;
+
+	stack_size = get_stack_size(data->stack_a);
+	if (stack_size <= 5)
+	{
+		small_num_algo(data);
+		return ;
+	}
 	push_chunks_to_b(data);
 	push_chunks_to_a(data);
 }

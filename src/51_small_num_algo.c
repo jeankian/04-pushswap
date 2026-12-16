@@ -6,7 +6,7 @@
 /*   By: xin-jili <xin-jili@student.42kl.edu.my>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 17:44:42 by xin-jili          #+#    #+#             */
-/*   Updated: 2026/12/13 17:44:58 by xin-jili         ###   ########.fr       */
+/*   Updated: 2026/12/16 18:58:11 by xin-jili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ void	sort_four_five(t_data *data, int stack_size)
 		while (target < 2)
 		{
 			target_distance = distance_from_top(data->stack_a, target);
-			rotate_to_top_a(data, target_distance);
+			rotate_to_top_a(data, target_distance, stack_size);
 			pb(data);
 			target++;
 		}
@@ -50,7 +50,7 @@ void	sort_four_five(t_data *data, int stack_size)
 	else
 	{
 		target_distance = distance_from_top(data->stack_a, target);
-		rotate_to_top_a(data, target_distance);
+		rotate_to_top_a(data, target_distance, stack_size);
 		pb(data);
 	}
 	sort_three(data, stack_size);

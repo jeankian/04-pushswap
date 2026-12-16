@@ -24,13 +24,8 @@ static void	set_adaptive_strategy_name(t_data *data)
 
 void	adaptive_algo(t_data *data)
 {
-	int	stack_a_size;
-
 	set_adaptive_strategy_name(data);
-	stack_a_size = get_stack_size(data->stack_a);
-	if (stack_a_size <= 5)
-		small_num_algo(data);
-	else if (data->disorder_pct < 2000)
+	if (data->disorder_pct < 2000)
 		simple_algo(data);
 	else if (data->disorder_pct < 5000)
 		medium_algo(data);
