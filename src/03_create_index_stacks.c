@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   03_create_index_stacks.c                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkian <jkian@student.42kl.edu.my>          +#+  +:+       +#+        */
+/*   By: xin-jili <xin-jili@student.42kl.edu.my>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/10 12:37:18 by xin-jili          #+#    #+#             */
-/*   Updated: 2026/12/13 15:44:32 by jkian            ###   ########.fr       */
+/*   Updated: 2026/12/16 19:08:56 by xin-jili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,53 +66,3 @@ void	index_stack(t_stack *stack, int *array, int array_size)
 		stack = stack->next;
 	}
 }
-// print out sorted array
-// #include <stdio.h>
-// int	main(void)
-// {
-// 	int array[] = {929839, 3, -4, 10, 2, 526, 7, -12};
-// 	int array_size;
-// 	int	i;
-
-// 	array_size = sizeof(array)/sizeof(array[0]);
-// 	i = 0;
-// 	sort_array(array, array_size);
-// 	while (i < array_size)
-// 	{
-// 		printf("%i, ", array[i]);
-// 		i++;
-// 	}
-// }
-
-//print out stack
-// #include <stdio.h>
-// int	main(void)
-// {
-// 	int array[] = {929839, 3, -4, 10, 2, 526, 7, -12};
-// 	int array_size;
-// 	int	i;
-// 	t_stack	*stack;
-// 	t_stack	*ptr;
-
-// 	array_size = sizeof(array)/sizeof(array[0]);
-// 	stack = build_stack(array, array_size);
-// 	i = 0;
-// 	printf("stack original content:\n");
-// 	ptr = stack;
-// 	while (i < array_size)
-// 	{
-// 		printf("%i, ", ptr->content);
-// 		ptr = ptr->next;
-// 		i++;
-// 	}
-
-// 	printf("\n");
-// 	index_stack(stack, array, array_size);
-// 	ptr = stack;
-// 	printf("\nstack index value:\n");
-// 	while (ptr != NULL)
-// 	{
-// 		printf("%i, ", ptr->index);
-// 		ptr = ptr->next;
-// 	}
-// }

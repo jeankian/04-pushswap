@@ -6,7 +6,7 @@
 /*   By: xin-jili <xin-jili@student.42kl.edu.my>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/18 14:20:55 by xin-jili          #+#    #+#             */
-/*   Updated: 2026/12/13 17:16:25 by xin-jili         ###   ########.fr       */
+/*   Updated: 2026/12/16 19:09:19 by xin-jili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,35 +53,3 @@ void	rrr(t_data *data)
 	data->operations.count_total++;
 	ft_putstr_fd("rrr\n", 1);
 }
-
-// #include <stdio.h>
-// int	main(void)
-// {
-// 	t_data	data;
-
-// 	ft_bzero(&data, sizeof(data));
-// 	int	array_a[] = {4, 9, 7};
-// 	int	array_b[] = {1, 2, 3};
-
-// 	data.stack_a = build_stack(array_a, 3);
-// 	data.stack_b = build_stack(array_b, 3);
-// 	rra(&data);
-// 	rrb(&data);
-// 	rrr(&data);
-// 	t_stack	*ptr_a = data.stack_a;
-// 	printf("stack_a\n");
-// 	while (ptr_a)
-// 	{
-// 		printf("%d, ", ptr_a->content);
-// 		ptr_a = ptr_a->next;
-// 	}
-// 	t_stack	*ptr_b = data.stack_b;
-// 	printf("\nstack_b\n");
-// 	while (ptr_b)
-// 	{
-// 		printf("%d, ", ptr_b->content);
-// 		ptr_b = ptr_b->next;
-// 	}
-// 	ft_stack_clear(&data.stack_a);
-// 	ft_stack_clear(&data.stack_b);
-// }
