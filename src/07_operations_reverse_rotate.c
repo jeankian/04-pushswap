@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   07_operations_reverse_rotate.c                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: xin-jili <xin-jili@student.42kl.edu.my>    +#+  +:+       +#+        */
+/*   By: jkian <jkian@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/18 14:20:55 by xin-jili          #+#    #+#             */
-/*   Updated: 2026/12/16 19:09:19 by xin-jili         ###   ########.fr       */
+/*   Updated: 2026/12/17 00:32:27 by jkian            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 #include <stdlib.h>
 #include "libft.h"
 
-void	reverse_rotate(t_stack **stack)
+static void	reverse_rotate(t_stack **stack)
 {
 	t_stack	*last;
 	t_stack	*second_last;

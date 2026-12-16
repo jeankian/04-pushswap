@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   02_parsing_utils.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: xin-jili <xin-jili@student.42kl.edu.my>    +#+  +:+       +#+        */
+/*   By: jkian <jkian@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 17:01:04 by jkian             #+#    #+#             */
-/*   Updated: 2026/12/13 17:22:23 by xin-jili         ###   ########.fr       */
+/*   Updated: 2026/12/17 00:31:42 by jkian            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,7 @@ void	*cleanup_tree(char **tree)
 	return (NULL);
 }
 
-int	is_int(char *argv)
+static int	is_int(char *argv)
 {
 	long long	num;
 	int			i;

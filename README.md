@@ -5,8 +5,8 @@
  
 At the start, stack **a** holds the numbers (the first argument is the top) and stack **b** is empty. At the end, **a** must be sorted in ascending order (smallest on top) and **b** must be empty.
  
-The main goal of the project is to learn **algorithmic complexity** in a concrete way: the same input can take a few hundred or tens of thousands of operations depending on the algorithm. The program contains four strategies and can choose one automatically based on how unsorted the input is.
- 
+The main goal of the project is to learn **algorithmic complexity** in a concrete way: the same input can take a few hundred or tens of thousands of operations depending on the algorithm. The program offers four strategies: simple, medium, complex and adaptive. The adaptive strategy measures the input's disorder (how far it is from being sorted), then automatically chooses a simple, medium or complex method.
+
 ## Operations
 | Operation | Effect |
 |---|---|
@@ -27,22 +27,19 @@ The main goal of the project is to learn **algorithmic complexity** in a concret
 - No memory leaks: every heap allocation is freed, including on errors
  
 # Instructions
-**Requirements**
-- `cc` and `make`
- 
 **Compiling**
 ```
-make          # builds libft, then push_swap
-make clean    # removes object files
-make fclean   # removes object files and the program
-make re       # rebuilds everything from scratch
+make OR make all OR make push_swap      # builds libft, then push_swap
+make clean                              # removes object files
+make fclean                             # removes object files and the program
+make re                                 # rebuilds everything from scratch
 ```
  
 **Running**
 ```
 ./push_swap 2 1 3 6 5 8
 ./push_swap "2 1 3 6 5 8"            # one quoted argument also works
-./push_swap --complex 4 67 3 87 23
+./push_swap --bench --complex 4 67 3 87 23
 ```
  
 **Strategy flags** (optional, placed before the numbers)
@@ -53,12 +50,11 @@ make re       # rebuilds everything from scratch
 | `--complex` | Forces the O(n log n) algorithm |
 | `--adaptive` | Chooses based on disorder (default when no flag is given) |
 | `--bench` | After sorting, prints statistics to standard error |
- 
+
 **Checking the result**
 ```
-ARG="4 67 3 87 23"; ./push_swap $ARG | ./checker_linux $ARG     # should print OK
-ARG="4 67 3 87 23"; ./push_swap $ARG | wc -l                    # number of operations
-./push_swap --bench $ARG > /dev/null                            # statistics only
+ARG="4 67 3 87 23"; ./push_swap --complex $ARG | ./checker_linux $ARG   # should print OK
+shuf -i 0-9999 -n 500 > args.txt ; ./push_swap $(cat args.txt) | wc -l                    # number of operations
 ```
  
 **Benchmark output example**
@@ -74,58 +70,107 @@ ARG="4 67 3 87 23"; ./push_swap $ARG | wc -l                    # number of oper
 The program prints `Error` followed by a newline on standard error when an argument is not an integer, is outside the `int` range, or appears twice. With no arguments, it prints nothing.
  
 # Algorithm
-## Preparation
-1. **Parsing:** flags are read first, then the numbers, either as separate arguments or as one string split on spaces. Each number is checked (digits only, optional sign, fits in an `int`) and duplicates are rejected.
-2. **Indexing:** a copy of the numbers is sorted with quicksort, and each element of stack a receives its **index**, meaning its position in the sorted order (0 for the smallest, n−1 for the largest). All algorithms work with these indexes instead of the real values, so they only need to handle 0 to n−1.
-3. **Disorder:** before any operation, the program counts every pair of elements where a larger index appears above a smaller one, then divides by the total number of pairs. The result is 0 for a sorted stack and 1 for a fully reversed one. It is stored as an integer in hundredths of a percent, so `--bench` can print it with two decimals without floating point.
-4. **Already sorted:** if the disorder is 0, no operation is printed, whatever the strategy.
- 
+## Why we picked these algorithms
+
+### Simple: selection sort
+
+It follows one rule: find the smallest number, rotate it to the top, push it. This makes it easy to check and explain. It is also cheap when the stack is nearly sorted, which is when adaptive mode uses it.
+
+- Compared with bubble sort: bubble sort swaps neighbours all through the stack, but we can only swap at the top, so it would need constant rotations.
+- Compared with insertion sort: insertion sort must find the right place for every number, which is harder to write.
+
+### Medium: chunk sort
+
+It works on one group of √n numbers at a time, so we only need to remember the current chunk.
+
+- Compared with block-based partitioning: with only two stacks, several blocks would sit on top of each other, and we would have to remember where each one ends.
+- Compared with bucket sort with √n buckets: normal bucket sort needs a separate place for each bucket, but we only have `b`. Chunk sort is basically bucket sort adapted to two stacks: we fill the buckets one after another in `b`.
+- Compared with range-based sorting: this is the closest method to ours. Its limit goes up by 1 after every push, so the groups get mixed in `b`. Our limit only goes up when a whole chunk is finished, so each chunk stays together. The largest number is therefore always within about √n places of the top or bottom of `b`, which makes the maximum number of moves easy to calculate.
+
+### Complex: LSD radix sort
+
+It repeats the same simple pass on the whole stack, once per bit. It has no groups to remember and no pivots to choose.
+
+- Compared with MSD radix sort: MSD starts from the highest bit and splits the numbers into groups, so we would have to track where each group ends.
+- Compared with merge sort: merge sort joins many small sorted groups, and we would have to remember where each one ends.
+- Compared with quick sort: quick sort keeps splitting the numbers into smaller groups, and we would have to remember the size of each one. Bad pivots can also make it O(n²).
+- Compared with heap sort: heap sort often swaps numbers that are far apart, and each of those swaps would cost many rotations.
+- Compared with a binary indexed tree: it only helps to count numbers. It does not move them, so we would still need another sorting method.
+
+
+
+
+
 ## Simple: selection sort, O(n²)
-Find the smallest remaining index in a, rotate it to the top with `ra` or `rra` (whichever direction is shorter), and push it to b. Repeat until a is empty, then push everything back with `pa`. Because the smallest was pushed first, it ends up on top of a.
- 
-**Upper bound:** each of the n elements needs at most n/2 rotations plus one `pb`, then n `pa` at the end: about n²/2 + 2n operations, so **O(n²)**.
- 
+
+1. Find the smallest index in `a`.
+2. Rotate it to the top the shorter way (`ra` or `rra`) and push it to `b`.
+3. Repeat until `a` is empty, then push everything back with `pa`.
+
+**Upper bound:** each element needs at most n/2 rotations, one `pb` and one `pa`. Total: about n²/2 + 2n, so **O(n²)**.
+
 ## Medium: chunk sort, O(n√n)
-The indexes are split into chunks of size √n: 0 to √n−1, then √n to 2√n−1, and so on.
-1. **Push to b:** for the current chunk, find the element of that chunk nearest the top or the bottom of a, rotate it to the top the shorter way, and push it to b. When the whole chunk is in b, move on to the next chunk.
-2. **Push back to a:** the largest index in b is always near the top or the bottom of b, because it belongs to the last chunk pushed. Rotate it to the top the shorter way and push it to a. Repeat until b is empty. Largest first means a ends up sorted.
- 
-**Upper bound:** there are √n chunks, and pushing one chunk takes at most about one full turn of stack a, which is O(n), so phase 1 is O(n√n). In phase 2, the largest element is never more than about √n positions from either end of b, so each of the n elements costs O(√n). Total: **O(n√n)**.
- 
+
+The indexes are split into about √n chunks of size √n. This size balances the cost of the two phases.
+
+1. **Push to `b`:** take the element of the current chunk nearest the top or bottom of `a`, rotate it to the top and push it. When the chunk is finished, start the next one.
+2. **Push back to `a`:** rotate the largest index in `b` to the top the shorter way and push it. Repeat until `b` is empty.
+
+**Upper bound:**
+- **Phase 1:** we always take the nearest element of the chunk. Each time we change direction, the distance at least doubles, so these trips add up to O(n) per chunk. With √n chunks, this gives O(n√n).
+- **Phase 2:** the largest index is always within about √n positions of the top or bottom of `b`, so n elements cost O(n√n).
+- **Total:** **O(n√n)**.
+
 ## Complex: LSD radix sort, O(n log n)
-Indexes are processed in binary, one bit at a time, starting from the lowest bit. For each bit, every element of a is looked at once: if the bit is 1 it stays in a (`ra`), and if it is 0 it goes to b (`pb`). Then everything in b returns to a (`pa`). After the last bit, a is sorted.
- 
-**Upper bound:** the number of bits is ⌈log₂ n⌉. Each bit costs n operations (`ra` or `pb`) plus at most n `pa`, which gives at most 2n·⌈log₂ n⌉ operations: **O(n log n)**.
- 
+
+Indexes are read in binary, starting from the lowest bit. For each bit:
+
+1. Check every element of `a` once. If the bit is 1, keep it in `a` (`ra`). If it is 0, push it to `b` (`pb`).
+2. Push everything in `b` back to `a` (`pa`).
+
+Each pass keeps the order made by the earlier passes, so `a` is sorted after the last bit.
+
+**Upper bound:** there are ⌈log₂ n⌉ bits, and each costs at most 2n operations. Total: at most 2n·⌈log₂ n⌉, so **O(n log n)**.
+
 ## Adaptive (our design)
-| Disorder | Method | Complexity |
+
+The program measures the disorder before any move, then uses the first matching row:
+
+| Case | Method | Complexity |
 |---|---|---|
-| 0 | nothing to do | 0 operations |
-| 2 to 5 elements | small-number sort | constant (at most about 12 operations) |
-| < 20% | Simple (selection sort) | O(n²) |
-| 20% to < 50% | Medium (chunk sort) | O(n√n) |
-| ≥ 50% | Complex (radix sort) | O(n log n) |
- 
-**Small numbers** are handled by hand-written cases: 2 elements need at most one `sa`. 3 elements need at most two operations (put the largest at the bottom, then swap if needed). For 4 or 5 elements, the one or two smallest are pushed to b, the remaining three are sorted, and the small ones come back with `pa`.
- 
-**Why these thresholds:**
-- **Low disorder (< 20%):** most elements are already close to their final place, so selection sort usually finds the next smallest element only a few positions from the top. In practice it then costs far less than its O(n²) worst case. For example, 100 numbers with two pairs swapped take 318 operations.
-- **Medium disorder (20% to 50%):** the input is only partly ordered, so selection sort would rotate too much. Chunk sort's cost hardly depends on the order inside a chunk, which makes it a safe middle choice.
-- **High disorder (≥ 50%):** radix sort does exactly the same number of passes whatever the order, so it is the most predictable choice for heavily mixed input.
-- These limits (0.2 and 0.5) are the ones the subject requires for each regime.
- 
+| Disorder = 0 | Nothing to do | 0 operations |
+| 2 to 5 elements | Small sort | O(1), at most about 12 operations |
+| Disorder < 0.2 | Simple | O(n²) |
+| 0.2 ≤ disorder < 0.5 | Medium | O(n√n) |
+| Disorder ≥ 0.5 | Complex | O(n log n) |
+
+**Small sort:**
+- **2 elements:** at most one `sa`.
+- **3 elements:** put the largest at the bottom, then swap if needed (at most two operations).
+- **4 or 5 elements:** push the one or two smallest to `b`, sort the other three, then push back with `pa`.
+
+**Why these thresholds:** the subject requires the limits 0.2 and 0.5. They suit our algorithms:
+- **Low:** the next smallest element is usually near the top, so selection sort costs far less than its worst case. For example, 100 numbers with two pairs swapped take 318 operations.
+- **Medium:** selection sort would rotate too much. Chunk sort depends less on the starting order.
+- **High:** radix sort makes the same number of passes whatever the order, so its cost is predictable.
+
+Trade-off: at 100 numbers, our chunk sort uses fewer operations than radix sort. At 500, radix wins because n log n grows more slowly than n√n. We use radix for high disorder because the subject requires O(n log n) there, and it scales better.
+
 ## Space complexity
-All strategies use the two stacks (n nodes in total, **O(n)**) plus a few integer variables (**O(1)**). Parsing and indexing temporarily use one array of n integers, freed before sorting starts.
- 
+
+The two stacks hold n nodes in total, so all strategies use **O(n)** memory, plus a few integer variables (**O(1)**). Parsing and indexing use one temporary array of n integers, freed before sorting.
+Quicksort is only used to sort the temporary array and give each number its index. Its recursion can go at most n levels deep, so memory stays O(n).
+
 ## Measured operation counts (random input)
+
 | Strategy | 100 numbers | 500 numbers |
 |---|---|---|
 | Simple | ≈ 1,400 | ≈ 32,000 |
 | Medium | ≈ 800 | ≈ 8,000 |
 | Complex | ≈ 1,080 | ≈ 6,800 |
- 
-Note: random input has a disorder of about 49–50%, so `--adaptive` usually chooses Medium for it.
- 
+
+Random input has a disorder of about 50%, so `--adaptive` may choose Medium or Complex.
+
 # Resources
 - [Big O notation — Wikipedia](https://en.wikipedia.org/wiki/Big_O_notation)
 - [Selection sort — Wikipedia](https://en.wikipedia.org/wiki/Selection_sort)

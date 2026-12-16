@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   01_parsing.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: xin-jili <xin-jili@student.42kl.edu.my>    +#+  +:+       +#+        */
+/*   By: jkian <jkian@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 00:13:02 by xin-jili          #+#    #+#             */
-/*   Updated: 2026/12/17 00:13:05 by xin-jili         ###   ########.fr       */
+/*   Updated: 2026/12/17 00:31:30 by jkian            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ static int	*parse_single_arg(char *argv, int *array_size)
 	return (array);
 }
 
-int	parsing(int argc, char **argv, int index, t_stack **stack_a)
+static int	parsing(int argc, char **argv, int index, t_stack **stack_a)
 {
 	int	*array;
 	int	array_size;

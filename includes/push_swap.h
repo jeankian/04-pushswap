@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: xin-jili <xin-jili@student.42kl.edu.my>    +#+  +:+       +#+        */
+/*   By: jkian <jkian@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/10 12:37:31 by xin-jili          #+#    #+#             */
-/*   Updated: 2026/12/17 00:15:03 by xin-jili         ###   ########.fr       */
+/*   Updated: 2026/12/17 00:36:20 by jkian            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,7 +59,6 @@ int		process_args(int argc, char **argv, t_data *data);
 //parsing utils
 int		save_flags(char *argv, t_data *data);
 void	*cleanup_tree(char **tree);
-int		is_int(char *argv);
 int		*str_to_int_array(char **numstr, int array_size);
 int		is_not_dup(int *array, int array_size);
 
@@ -77,10 +76,6 @@ void	index_stack(t_stack *stack, int *array, int array_size);
 //sort array utils
 void	quicksort_array(int *array, int low, int high);
 
-int		get_stack_size(t_stack *stack);
-void	rotate_to_top_a(t_data *data, int target_distance);
-int		distance_from_top(t_stack *stack_a, int target);
-
 //operations
 void	pa(t_data *data);
 void	pb(t_data *data);
@@ -94,15 +89,16 @@ void	ra(t_data *data);
 void	rb(t_data *data);
 void	rr(t_data *data);
 
+//compute disorder
 void	compute_disorder_pct(t_data *data);
+
+//small num algorithm
+void	small_num_algo(t_data *data);
 
 //simple algorithm
 void	simple_algo(t_data *data);
-
-void	sort_two(t_data *data);
-void	sort_three(t_data *data, int stack_size);
-void	sort_four_five(t_data *data, int stack_size);
-void	small_num_algo(t_data *data);
+void	rotate_to_top_a(t_data *data, int target_distance);
+int		distance_from_top(t_stack *stack_a, int target);
 
 //medium algo
 int		get_chunk_size(int n);
@@ -121,7 +117,5 @@ int		get_stack_size(t_stack *stack);
 
 //bench
 void	print_bench(t_data *data);
-
-void	pick_algorithm(t_data *data);
 
 #endif

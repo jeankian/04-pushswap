@@ -3,17 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   06_operations_push.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: xin-jili <xin-jili@student.42kl.edu.my>    +#+  +:+       +#+        */
+/*   By: jkian <jkian@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/14 13:31:46 by xin-jili          #+#    #+#             */
-/*   Updated: 2026/12/17 00:05:39 by xin-jili         ###   ########.fr       */
+/*   Updated: 2026/12/17 00:32:15 by jkian            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 #include "libft.h"
 
-void	push(t_stack **stack_1, t_stack **stack_2)
+static void	push(t_stack **stack_1, t_stack **stack_2)
 {
 	t_stack	*temp;
 

@@ -3,17 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   00_main.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: xin-jili <xin-jili@student.42kl.edu.my>    +#+  +:+       +#+        */
+/*   By: jkian <jkian@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 14:55:20 by jkian             #+#    #+#             */
-/*   Updated: 2026/12/16 23:43:35 by xin-jili         ###   ########.fr       */
+/*   Updated: 2026/12/17 00:30:57 by jkian            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 #include "libft.h"
 
-void	pick_algorithm(t_data *data)
+static void	pick_algorithm(t_data *data)
 {
 	compute_disorder_pct(data);
 	if (data->strategy == 1)

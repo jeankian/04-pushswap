@@ -3,22 +3,22 @@
 /*                                                        :::      ::::::::   */
 /*   51_small_num_algo.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: xin-jili <xin-jili@student.42kl.edu.my>    +#+  +:+       +#+        */
+/*   By: jkian <jkian@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 17:44:42 by xin-jili          #+#    #+#             */
-/*   Updated: 2026/12/16 19:54:50 by xin-jili         ###   ########.fr       */
+/*   Updated: 2026/12/17 00:33:25 by jkian            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	sort_two(t_data *data)
+static void	sort_two(t_data *data)
 {
 	if (data->stack_a->index != 0)
 		sa(data);
 }
 
-void	sort_three(t_data *data, int stack_size)
+static void	sort_three(t_data *data, int stack_size)
 {
 	int	highest_index;
 
@@ -31,7 +31,7 @@ void	sort_three(t_data *data, int stack_size)
 		sa(data);
 }
 
-void	sort_four_five(t_data *data, int stack_size)
+static void	sort_four_five(t_data *data, int stack_size)
 {
 	int	target;
 	int	target_distance;

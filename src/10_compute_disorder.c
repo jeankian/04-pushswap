@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   10_compute_disorder.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: xin-jili <xin-jili@student.42kl.edu.my>    +#+  +:+       +#+        */
+/*   By: jkian <jkian@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 15:21:33 by jkian             #+#    #+#             */
-/*   Updated: 2026/12/16 23:41:40 by xin-jili         ###   ########.fr       */
+/*   Updated: 2026/12/17 00:29:26 by jkian            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ static size_t	count_wrong_pairs(t_data *data)
 
 void	compute_disorder_pct(t_data *data)
 {
-	int		stack_a_size;
+	size_t	stack_a_size;
 	size_t	total_pairs;
 	int		disorder_pct;
 
