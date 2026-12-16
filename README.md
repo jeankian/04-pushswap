@@ -97,9 +97,9 @@ It repeats the same simple pass on the whole stack, once per bit. It has no grou
 - Compared with heap sort: heap sort often swaps numbers that are far apart, and each of those swaps would cost many rotations.
 - Compared with a binary indexed tree: it only helps to count numbers. It does not move them, so we would still need another sorting method.
 
+## Indexing
 
-
-
+**Index:** before sorting, each number gets an index, which is its position in the sorted list. For example, `40 -5 12` becomes `2 0 1`. The algorithms compare these indexes instead of the real values.
 
 ## Simple: selection sort, O(n²)
 
@@ -107,19 +107,12 @@ It repeats the same simple pass on the whole stack, once per bit. It has no grou
 2. Rotate it to the top the shorter way (`ra` or `rra`) and push it to `b`.
 3. Repeat until `a` is empty, then push everything back with `pa`.
 
-**Upper bound:** each element needs at most n/2 rotations, one `pb` and one `pa`. Total: about n²/2 + 2n, so **O(n²)**.
-
 ## Medium: chunk sort, O(n√n)
 
 The indexes are split into about √n chunks of size √n. This size balances the cost of the two phases.
 
 1. **Push to `b`:** take the element of the current chunk nearest the top or bottom of `a`, rotate it to the top and push it. When the chunk is finished, start the next one.
 2. **Push back to `a`:** rotate the largest index in `b` to the top the shorter way and push it. Repeat until `b` is empty.
-
-**Upper bound:**
-- **Phase 1:** we always take the nearest element of the chunk. Each time we change direction, the distance at least doubles, so these trips add up to O(n) per chunk. With √n chunks, this gives O(n√n).
-- **Phase 2:** the largest index is always within about √n positions of the top or bottom of `b`, so n elements cost O(n√n).
-- **Total:** **O(n√n)**.
 
 ## Complex: LSD radix sort, O(n log n)
 
@@ -130,7 +123,16 @@ Indexes are read in binary, starting from the lowest bit. For each bit:
 
 Each pass keeps the order made by the earlier passes, so `a` is sorted after the last bit.
 
-**Upper bound:** there are ⌈log₂ n⌉ bits, and each costs at most 2n operations. Total: at most 2n·⌈log₂ n⌉, so **O(n log n)**.
+## Small sort: 2 to 5 numbers
+
+The simple, medium and complex strategies all use this method when there are 5 numbers or fewer, because it takes fewer moves than their usual method.
+
+- **2 numbers:** swap them if they are in the wrong order (at most 1 move).
+- **3 numbers:** move the largest to the bottom, then swap the top two if needed (at most 2 moves).
+- **4 numbers:** push the smallest to `b`, sort the other three, then push it back (at most 6 moves).
+- **5 numbers:** push the two smallest to `b`, sort the other three, then push them back (at most 10 moves).
+
+**Upper bound:** it never takes more than 10 moves, so it is **O(1)**.
 
 ## Adaptive (our design)
 
@@ -139,72 +141,80 @@ The program measures the disorder before any move, then uses the first matching 
 | Case | Method | Complexity |
 |---|---|---|
 | Disorder = 0 | Nothing to do | 0 operations |
-| 2 to 5 elements | Small sort | O(1), at most about 12 operations |
 | Disorder < 0.2 | Simple | O(n²) |
 | 0.2 ≤ disorder < 0.5 | Medium | O(n√n) |
 | Disorder ≥ 0.5 | Complex | O(n log n) |
 
-**Small sort:**
-- **2 elements:** at most one `sa`.
-- **3 elements:** put the largest at the bottom, then swap if needed (at most two operations).
-- **4 or 5 elements:** push the one or two smallest to `b`, sort the other three, then push back with `pa`.
-
 **Why these thresholds:** the subject requires the limits 0.2 and 0.5. They suit our algorithms:
-- **Low:** the next smallest element is usually near the top, so selection sort costs far less than its worst case. For example, 100 numbers with two pairs swapped take 318 operations.
+- **Low:** the next smallest number is usually close to the top or bottom, so selection sort needs fewer rotations. The closer the list is to sorted, the cheaper it gets. For example, 100 numbers with two pairs swapped take about 200 to 370 moves.
 - **Medium:** selection sort would rotate too much. Chunk sort depends less on the starting order.
 - **High:** radix sort makes the same number of passes whatever the order, so its cost is predictable.
 
-Trade-off: at 100 numbers, our chunk sort uses fewer operations than radix sort. At 500, radix wins because n log n grows more slowly than n√n. We use radix for high disorder because the subject requires O(n log n) there, and it scales better.
+## Time complexity argument (upper bounds)
+**Example with n = 100 numbers (√n = 10):**
+
+| Algorithm | Worst-case thinking | Worst-case estimate | In general |
+|---|---|---|---|
+| **Simple** | 100 numbers × up to 50 rotations, plus 200 pushes | at most 5,200 | n × n/2 → **O(n²)** |
+| Medium, phase 1 | 10 chunks × about 1 lap of 100 rotations, plus 100 pushes | about 1,100 | √n × n → O(n√n) |
+| Medium, phase 2 | 100 numbers × about 10 rotations, plus 100 pushes | about 1,100 | n × √n → O(n√n) |
+| **Medium, total** | phase 1 + phase 2 | about 2,200 | **O(n√n)** |
+| **Complex** | 7 bits × up to 200 moves | at most 1,400 | log₂ n × 2n → **O(n log n)** |
+
+In phase 1, turning back can add a few extra laps, but never more than a fixed number, so the complexity stays the same.
+
+## Measured results (random lists, average)
+
+| Strategy | 100 numbers | 500 numbers |
+|---|---|---|
+| Simple | ≈ 1,460 | ≈ 32,200 |
+| Medium | ≈ 800 | ≈ 8,200 |
+| Complex | 1,084 | 6,784 |
+
+Real results are lower than the worst-case estimates. At 100 numbers, chunk sort beats radix sort because it rarely meets its worst case. At 500, radix sort wins because n log n grows more slowly than n√n.
+
+Random lists have a disorder of about 50%, so `--adaptive` may choose Medium or Complex.
 
 ## Space complexity
 
 The two stacks hold n nodes in total, so all strategies use **O(n)** memory, plus a few integer variables (**O(1)**). Parsing and indexing use one temporary array of n integers, freed before sorting.
 Quicksort is only used to sort the temporary array and give each number its index. Its recursion can go at most n levels deep, so memory stays O(n).
 
-## Measured operation counts (random input)
-
-| Strategy | 100 numbers | 500 numbers |
-|---|---|---|
-| Simple | ≈ 1,400 | ≈ 32,000 |
-| Medium | ≈ 800 | ≈ 8,000 |
-| Complex | ≈ 1,080 | ≈ 6,800 |
-
-Random input has a disorder of about 50%, so `--adaptive` may choose Medium or Complex.
-
 # Resources
-- [Big O notation — Wikipedia](https://en.wikipedia.org/wiki/Big_O_notation)
-- [Selection sort — Wikipedia](https://en.wikipedia.org/wiki/Selection_sort)
-- [Radix sort — Wikipedia](https://en.wikipedia.org/wiki/Radix_sort)
-- [Quicksort — Wikipedia](https://en.wikipedia.org/wiki/Quicksort)
-- [Inversion (discrete mathematics) — Wikipedia](https://en.wikipedia.org/wiki/Inversion_(discrete_mathematics)) (the idea behind the disorder metric)
+- [Big O notation, explained with examples (freeCodeCamp)](https://www.freecodecamp.org/news/big-o-notation-explained-with-examples/)
+- [Selection sort (Programiz)](https://www.programiz.com/dsa/selection-sort)
+- [LSD and MSD radix sort (Princeton, Algorithms 4th edition)](https://algs4.cs.princeton.edu/51radix)
+- [Quicksort with the last element as pivot (Oakland University)](https://www.secs.oakland.edu/~tianlema/3610/03_Tools/AlgorithmVisualizations/quicksort.html)
+- [Counting inversions (Baeldung)](https://www.baeldung.com/cs/counting-inversions-array): the idea behind the disorder metric
 - [GNU make manual](https://www.gnu.org/software/make/manual/make.html), especially "Types of Prerequisites" (order-only prerequisites)
 - [Valgrind Quick Start Guide](https://valgrind.org/docs/manual/quick-start.html)
 - [42's Norminette](https://github.com/42School/norminette)
- 
+
 **How AI was used:**
 AI was explicitly instructed not to provide code. It was used to explain and illustrate concepts to strengthen our understanding, as a sounding board for our ideas, and to talk through different ways a given part of the subject could be implemented.
  
-- **Concepts:** stacks and linked lists, Big O in the push_swap operation model, the disorder metric, chunk and radix sorting, and how `make` decides what to rebuild
+- **Concepts:** stacks and linked lists, Big O in the push_swap operation model, the disorder metric, chunk and radix sorting
 - **Code review:** pointed out compile errors, logic bugs (for example in the small-number sort), memory leaks and Norm errors in code we wrote, which we then fixed ourselves
-- **Testing:** suggested test cases (already sorted input, 3 and 5 numbers, duplicates, overflow, empty strings, 100 and 500 random numbers) and how to check for relinking and leaks
 - **README:** helped structure and word this file
  
 # Contributions
-- **xin-jili:** stack creation and indexing, quicksort, the simple algorithm, the small-number sort, the complex (radix) algorithm, Makefile
-- **jkian:** parsing and error handling, disorder metric, the medium (chunk) algorithm, the adaptive strategy, benchmark mode, README
-- **Both:** operations, design of the adaptive thresholds, `main`, testing, and debugging
+- **xin-jili:** stack creation and indexing, quicksort, the simple algorithm, the small-number sort, the complex (radix) algorithm
+- **jkian:** parsing and error handling, disorder metric, the medium (chunk) algorithm, the adaptive strategy, benchmark mode
+- **Both:** operations, design of the adaptive thresholds, `main`, testing, Makefile, README and debugging
  
 # Files
 - `src/00_main.c`: `main()` and strategy selection
 - `src/01_parsing.c`, `src/02_parsing_utils.c`: flags, number checks, duplicates
-- `src/03_create_index_stacks.c`, `src/04_create_stacks_utils.c`, `src/05_sort_array_utils.c`: building stack a and giving each element its index
-- `src/06` to `src/09`: the push, swap, rotate and reverse rotate operations
+- `src/03_create_index_stacks.c`, `src/04_create_stacks_utils.c`: building stack a and giving each number its index
+- `src/05_sort_array_utils.c`: quicksort, used to work out the indexes
+- `src/06_operations_push.c`, `src/07_operations_reverse_rotate.c`, `src/08_operations_rotate.c`, `src/09_operations_swap.c`: the push, reverse rotate, rotate and swap operations
 - `src/10_compute_disorder.c`: the disorder metric
 - `src/20_simple_algo.c`, `src/30_medium_algo.c`, `src/31_medium_algo_utils.c`, `src/40_complex_algo.c`: the three sorting strategies
 - `src/50_adaptive_algo.c`, `src/51_small_num_algo.c`: the adaptive strategy and small-number sort
-- `src/60_algo_utils.c`: shared helpers
+- `src/60_algo_utils.c`: counts the numbers in a stack
 - `src/70_bench.c`: `--bench` output
 - `includes/push_swap.h`: structures and prototypes
 - `libft/`: our libft
-- `Makefile`, `README.md`
+- `Makefile`: builds libft, then push_swap
+- `README.md`: this file
  
