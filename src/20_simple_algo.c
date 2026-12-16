@@ -6,18 +6,20 @@
 /*   By: xin-jili <xin-jili@student.42kl.edu.my>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 17:23:52 by xin-jili          #+#    #+#             */
-/*   Updated: 2026/12/16 19:09:38 by xin-jili         ###   ########.fr       */
+/*   Updated: 2026/12/16 19:54:27 by xin-jili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 #include "libft.h"
 
-void	rotate_to_top_a(t_data *data, int target_distance, int stack_size)
+void	rotate_to_top_a(t_data *data, int target_distance)
 {
+	int		stack_size;
 	int		moves_required;
 
 	moves_required = 0;
+	stack_size = get_stack_size(data->stack_a);
 	if (target_distance >= stack_size / 2)
 	{
 		moves_required = stack_size - target_distance;
@@ -61,7 +63,7 @@ void	simple_algo(t_data *data)
 	while (data->stack_a != NULL)
 	{
 		target_distance = distance_from_top(data->stack_a, target);
-		rotate_to_top_a(data, target_distance, stack_size);
+		rotate_to_top_a(data, target_distance);
 		pb(data);
 		target++;
 	}

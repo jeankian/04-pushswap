@@ -6,18 +6,18 @@
 /*   By: xin-jili <xin-jili@student.42kl.edu.my>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 15:21:33 by jkian             #+#    #+#             */
-/*   Updated: 2026/12/13 17:23:40 by xin-jili         ###   ########.fr       */
+/*   Updated: 2026/12/16 20:00:37 by xin-jili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 #include <stdlib.h>
 
-static int	count_wrong_pairs(t_data *data)
+static size_t	count_wrong_pairs(t_data *data)
 {
 	t_stack	*ptr_outer;
 	t_stack	*ptr_inner;
-	int		wrong_pairs;
+	size_t		wrong_pairs;
 
 	ptr_outer = data->stack_a;
 	if (ptr_outer == NULL)
@@ -40,8 +40,8 @@ static int	count_wrong_pairs(t_data *data)
 void	compute_disorder_pct(t_data *data)
 {
 	int	stack_a_size;
-	int	wrong_pairs;
-	int	total_pairs;
+	size_t	wrong_pairs;
+	size_t	total_pairs;
 	int	disorder_pct;
 
 	stack_a_size = get_stack_size(data->stack_a);

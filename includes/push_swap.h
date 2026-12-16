@@ -6,7 +6,7 @@
 /*   By: xin-jili <xin-jili@student.42kl.edu.my>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/10 12:37:31 by xin-jili          #+#    #+#             */
-/*   Updated: 2026/12/16 18:56:37 by xin-jili         ###   ########.fr       */
+/*   Updated: 2026/12/16 19:54:41 by xin-jili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,7 +75,7 @@ void	index_stack(t_stack *stack, int *array, int array_size);
 void	quicksort_array(int *array, int low, int high);
 
 int		get_stack_size(t_stack *stack);
-void	rotate_to_top_a(t_data *data, int target_distance, int stack_size);
+void	rotate_to_top_a(t_data *data, int target_distance);
 int		distance_from_top(t_stack *stack_a, int target);
 
 //operations
