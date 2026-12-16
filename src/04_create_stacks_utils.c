@@ -6,7 +6,7 @@
 /*   By: xin-jili <xin-jili@student.42kl.edu.my>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/10 12:37:26 by xin-jili          #+#    #+#             */
-/*   Updated: 2026/12/13 17:15:56 by xin-jili         ###   ########.fr       */
+/*   Updated: 2026/12/16 23:35:32 by xin-jili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,7 @@ t_stack	*ft_stack_new(int content)
 		return (NULL);
 	new_element->content = content;
 	new_element->next = NULL;
+	new_element->index = 0;
 	return (new_element);
 }
 

@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   20_medium_algo.c                                   :+:      :+:    :+:   */
+/*   30_medium_algo.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jkian <jkian@student.42kl.edu.my>          +#+  +:+       +#+        */
+/*   By: xin-jili <xin-jili@student.42kl.edu.my>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/05 16:58:28 by jkian             #+#    #+#             */
-/*   Updated: 2026/12/05 16:58:28 by jkian            ###   ########.fr       */
+/*   Created: 2026/12/17 00:13:51 by xin-jili          #+#    #+#             */
+/*   Updated: 2026/12/17 00:13:51 by xin-jili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -110,6 +110,8 @@ void	medium_algo(t_data *data)
 {
 	int	stack_size;
 
+	if (data->wrong_pairs == 0)
+		return ;
 	stack_size = get_stack_size(data->stack_a);
 	if (stack_size <= 5)
 	{

@@ -6,7 +6,7 @@
 /*   By: xin-jili <xin-jili@student.42kl.edu.my>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 17:23:52 by xin-jili          #+#    #+#             */
-/*   Updated: 2026/12/16 19:54:27 by xin-jili         ###   ########.fr       */
+/*   Updated: 2026/12/16 23:44:21 by xin-jili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ void	rotate_to_top_a(t_data *data, int target_distance)
 
 	moves_required = 0;
 	stack_size = get_stack_size(data->stack_a);
-	if (target_distance >= stack_size / 2)
+	if (target_distance > stack_size / 2)
 	{
 		moves_required = stack_size - target_distance;
 		while (moves_required--)
@@ -53,6 +53,8 @@ void	simple_algo(t_data *data)
 	int	target_distance;
 	int	stack_size;
 
+	if (data->wrong_pairs == 0)
+		return ;
 	stack_size = get_stack_size(data->stack_a);
 	if (stack_size <= 5)
 	{

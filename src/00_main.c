@@ -6,7 +6,7 @@
 /*   By: xin-jili <xin-jili@student.42kl.edu.my>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 14:55:20 by jkian             #+#    #+#             */
-/*   Updated: 2026/12/13 17:18:41 by xin-jili         ###   ########.fr       */
+/*   Updated: 2026/12/16 23:43:35 by xin-jili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,11 +16,6 @@
 void	pick_algorithm(t_data *data)
 {
 	compute_disorder_pct(data);
-	if (data->disorder_pct == 0)
-	{
-		data->strategy_name = "N/A";
-		return ;
-	}
 	if (data->strategy == 1)
 	{
 		data->strategy_name = "Simple / O(n^2)";

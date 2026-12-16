@@ -6,12 +6,14 @@
 /*   By: xin-jili <xin-jili@student.42kl.edu.my>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/10 12:37:31 by xin-jili          #+#    #+#             */
-/*   Updated: 2026/12/16 19:54:41 by xin-jili         ###   ########.fr       */
+/*   Updated: 2026/12/17 00:15:03 by xin-jili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
+
+# include <stdlib.h>
 
 typedef struct s_stack
 {
@@ -44,6 +46,7 @@ typedef struct s_data
 	t_stack	*stack_a;
 	t_stack	*stack_b;
 	t_ops	operations;
+	size_t	wrong_pairs;
 	int		disorder_pct;
 	int		bench;
 	int		strategy;

@@ -6,7 +6,7 @@
 /*   By: xin-jili <xin-jili@student.42kl.edu.my>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 17:27:01 by xin-jili          #+#    #+#             */
-/*   Updated: 2026/12/16 19:09:47 by xin-jili         ###   ########.fr       */
+/*   Updated: 2026/12/16 23:44:30 by xin-jili         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,6 +58,8 @@ void	complex_algo(t_data *data)
 {
 	int	stack_size;
 
+	if (data->wrong_pairs == 0)
+		return ;
 	stack_size = get_stack_size(data->stack_a);
 	if (stack_size <= 5)
 	{

@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: jkian <jkian@student.42kl.edu.my>          +#+  +:+       +#+         #
+#    By: xin-jili <xin-jili@student.42kl.edu.my>    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/10/12 11:18:39 by xin-jili          #+#    #+#              #
-#    Updated: 2026/12/13 16:38:24 by jkian            ###   ########.fr        #
+#    Updated: 2026/12/16 23:51:59 by xin-jili         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -49,7 +49,7 @@ LIBFT = $(LIBFT_PATH)/libft.a
 
 all: $(NAME)
 
-$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c | $(OBJ_DIR)
+$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c $(INCLUDES)/push_swap.h | $(OBJ_DIR)
 	$(CC) $(CCFLAGS) -I$(INCLUDES) -I$(LIBFT_PATH) -c $< -o $@
 
 $(NAME): $(LIBFT) $(OBJ)
