@@ -189,6 +189,13 @@ Quicksort is only used to sort the temporary array and give each number its inde
 - [GNU make manual](https://www.gnu.org/software/make/manual/make.html), especially "Types of Prerequisites" (order-only prerequisites)
 - [Valgrind Quick Start Guide](https://valgrind.org/docs/manual/quick-start.html)
 - [42's Norminette](https://github.com/42School/norminette)
+- [Bitwise Operations in C Programming | Programiz](https://www.programiz.com/c-programming/bitwise-operators?source=post_page-----fa746e6aba1e------------------------------------------)
+- [Radix Sort | Medium](https://leofu890806.medium.com/push-swap-tutorial-fa746e6aba1e)
+- [Push Swap | Medium](https://medium.com/@julien-ctx/push-swap-an-easy-and-efficient-algorithm-to-sort-numbers-4b7049c2639a)
+- [Most efficient way to sort given values | Stack Overflow](https://stackoverflow.com/questions/75100698/push-swap-what-is-the-most-efficient-way-to-sort-given-values-using-a-limited-s)
+- [Sort 3 numbers](https://42-fran-byte-f94097.gitlab.io/docs/push_swap/push_swap-approach-en/#/)
+- [Push swap visualizer](https://push-swap42-visualizer.vercel.app/)
+- [Introduction to Big O Notation and Time Complexity | YouTube](https://youtu.be/D6xkbGLQesk?si=dB7tXyurdu0VY-OD)
 
 **How AI was used:**
 AI was explicitly instructed not to provide code. It was used to explain and illustrate concepts to strengthen our understanding, as a sounding board for our ideas, and to talk through different ways a given part of the subject could be implemented.
